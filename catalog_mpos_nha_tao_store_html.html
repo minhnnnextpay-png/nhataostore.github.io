@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catalog Hỗ Trợ MPOS — NHÀ TÁO STORE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f8fb; /* nền */
+      --card:#ffffff; /* thẻ */
+      --primary:#0ea5e9; /* xanh sky */
+      --primary-600:#0284c7;
+      --text:#0f172a; /* slate-900 */
+      --muted:#475569; /* slate-600 */
+      --border:#e2e8f0; /* slate-200 */
+      --shadow:0 8px 24px rgba(2,6,23,.08);
+      --stripe:#f9fbff;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg:#0b1220; /* navy-900 */
+        --card:#0f172a; /* slate-900 */
+        --text:#e5e7eb; /* gray-200 */
+        --muted:#94a3b8; /* slate-400 */
+        --border:#1f2937; /* gray-800 */
+        --shadow:none;
+        --stripe:#0c1526;
+      }
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,'Noto Sans','Liberation Sans',sans-serif; color:var(--text); background:var(--bg);}
+    .container{max-width:1000px; margin:32px auto; padding:0 20px;}
+
+    /* Header */
+    header.header{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:20px;}
+    .brand h1{font-size:24px; font-weight:700; margin:0 0 4px; letter-spacing:.2px}
+    .brand p{margin:0; color:var(--muted); font-size:14px}
+    .badge{display:inline-block; padding:2px 10px; border-radius:999px; background:rgba(14,165,233,.1); color:var(--primary); border:1px solid rgba(14,165,233,.2); font-size:12px; margin-left:8px}
+
+    /* Toolbar */
+    .toolbar{display:flex; gap:8px; flex-wrap:wrap}
+    .btn{appearance:none; border:1px solid var(--border); background:linear-gradient(180deg,#fff, #f6f9fc); color:#0b1324; padding:10px 14px; border-radius:12px; font-weight:600; cursor:pointer; box-shadow:var(--shadow)}
+    .btn:hover{border-color:#cbd5e1; transform:translateY(-1px)}
+    .btn.primary{background:linear-gradient(180deg,var(--primary),var(--primary-600)); color:#fff; border-color:transparent}
+    .btn.primary:hover{filter:saturate(1.05) brightness(1.02)}
+
+    /* Cards & layout */
+    .grid{display:grid; gap:16px}
+    .card{background:var(--card); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); padding:20px}
+    .section-title{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px}
+    .section-title h2{margin:0; font-size:18px}
+
+    /* Search */
+    .search{min-width:260px; margin-left:auto}
+    .search input{width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:12px; background:transparent; color:var(--text)}
+    .search input::placeholder{color:var(--muted)}
+
+    /* Table */
+    .table-wrap{margin-top:8px; overflow:auto; border-radius:12px; border:1px solid var(--border)}
+    table{width:100%; border-collapse:collapse; font-size:14px}
+    thead th{position:sticky; top:0; background:var(--card); z-index:1; color:var(--muted); text-align:left; padding:12px; border-bottom:1px solid var(--border)}
+    tbody td{padding:12px; border-bottom:1px solid var(--border)}
+    tbody tr:nth-child(even){background:var(--stripe)}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-size:13px}
+
+    /* Contacts */
+    .list-cards{display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px}
+    .contact-card{border:1px solid var(--border); border-radius:12px; padding:14px}
+    .contact-card h3{margin:0 0 6px; font-size:15px}
+    .contact-card p{margin:0; color:var(--text)}
+
+    /* Links */
+    a{color:var(--primary); text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    .print-note{font-size:12px; color:var(--muted)}
+
+    /* Print */
+    @media print{
+      .toolbar, .search, .actions{display:none !important}
+      .card{box-shadow:none}
+      body{background:#fff}
+      a{color:#000; text-decoration:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <h1>CATALOG HỖ TRỢ MPOS <span class="badge">Nội bộ</span></h1>
+        <p>Hệ thống <strong>NHÀ TÁO STORE</strong> · <span id="updated">Cập nhật: 05/09/2025</span></p>
+      </div>
+      <div class="toolbar">
+        <button class="btn" onclick="window.print()" aria-label="In hoặc lưu dưới dạng PDF">In / Lưu PDF</button>
+        <button class="btn" id="copyTable">Sao chép bảng</button>
+        <a class="btn primary" href="#guide" aria-label="Tới tài liệu hướng dẫn">Tài liệu hướng dẫn</a>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card" aria-labelledby="devices-title">
+        <div class="section-title">
+          <h2 id="devices-title">1. Danh sách User & Serial thiết bị</h2>
+          <div class="search" role="search">
+            <input type="search" id="filter" placeholder="Tìm cửa hàng, user, serial…" aria-label="Tìm kiếm trong bảng" />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="deviceTable" aria-describedby="deviceHelp">
+            <thead>
+              <tr>
+                <th scope="col">Cửa hàng</th>
+                <th scope="col">User</th>
+                <th scope="col">Serial thiết bị</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>NHÀ TÁO STORE 3/2</td>
+                <td><code>sp6nhataostore3t2</code></td>
+                <td><code>SP062404080983</code></td>
+              </tr>
+              <tr>
+                <td>NHÀ TÁO STORE 188A</td>
+                <td><code>sp6nhataostore188</code></td>
+                <td><code>SP062404080988</code></td>
+              </tr>
+              <tr>
+                <td>NHÀ TÁO STORE 504 Âu Cơ</td>
+                <td><code>sp6nhataostoreauco</code></td>
+                <td><code>SP062404080982</code></td>
+              </tr>
+              <tr>
+                <td>NHÀ TÁO STORE 878 Quang Trung</td>
+                <td><code>sp6nhataostore878</code></td>
+                <td><code>SP062404080882</code></td>
+              </tr>
+              <tr>
+                <td>NHÀ TÁO STORE 42 Lê Văn Việt</td>
+                <td><code>sp6nhataostorelvv</code></td>
+                <td><code>SP062404080989</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="deviceHelp" class="print-note">Gợi ý: dùng ô tìm kiếm để lọc theo cửa hàng, user hoặc serial.</p>
+      </section>
+
+      <section class="card" id="guide" aria-labelledby="guide-title">
+        <h2 id="guide-title">2. Tài liệu hướng dẫn sử dụng</h2>
+        <p>Xem chi tiết hướng dẫn thao tác MPOS tại
+          <a href="https://chuyendoiso.nextpay.vn/mpos-guide/" target="_blank" rel="noopener">chuyendoiso.nextpay.vn/mpos-guide</a>.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="https://chuyendoiso.nextpay.vn/mpos-guide/" target="_blank" rel="noopener">Mở tài liệu</a>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="support-title">
+        <h2 id="support-title">3. Đầu mối hỗ trợ MPOS</h2>
+        <div class="list-cards">
+          <div class="contact-card">
+            <h3>TN Kinh doanh</h3>
+            <p><a href="tel:0976423009">0976 423 009</a></p>
+          </div>
+          <div class="contact-card">
+            <h3>Hỗ trợ giao dịch</h3>
+            <p>@Mpos Hcm</p>
+          </div>
+          <div class="contact-card">
+            <h3>Hỗ trợ thiết bị</h3>
+            <p>Phạm Chí Thành · <a href="tel:0392765918">0392 765 918</a></p>
+          </div>
+          <div class="contact-card">
+            <h3>Ngoài giờ (sau 17:30)</h3>
+            <p>@Nhi - MPOS || AS KEY</p>
+          </div>
+          <div class="contact-card">
+            <h3>Khẩn cấp – Hotline KV HCM</h3>
+            <p><a href="tel:0938989266">0938 989 266</a></p>
+          </div>
+          <div class="contact-card">
+            <h3>Khiếu nại dịch vụ MPOS</h3>
+            <p><a href="tel:0903600150">0903 600 150</a></p>
+          </div>
+          <div class="contact-card">
+            <h3>Mail xử lý phí/giao dịch</h3>
+            <p><a href="mailto:hotro@mpos.vn">hotro@mpos.vn</a></p>
+          </div>
+          <div class="contact-card">
+            <h3>Mail xử lý &amp; hỗ trợ hóa đơn</h3>
+            <p><a href="mailto:doisoat@mpos.vn">doisoat@mpos.vn</a></p>
+          </div>
+        </div>
+        <div class="actions" style="margin-top:10px">
+          <button class="btn" id="copySupport">Sao chép tất cả đầu mối</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="print-note" style="text-align:center; margin-top:20px;">
+      © 2025 NHÀ TÁO STORE · Dùng nội bộ.
+    </footer>
+  </div>
+
+  <script>
+    // Lọc bảng theo từ khóa
+    const filterInput = document.getElementById('filter');
+    const tbody = document.querySelector('#deviceTable tbody');
+    filterInput && filterInput.addEventListener('input', function(){
+      const q = this.value.toLowerCase().trim();
+      for (const row of tbody.rows){
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(q) ? '' : 'none';
+      }
+    });
+
+    // Sao chép bảng (TSV)
+    document.getElementById('copyTable')?.addEventListener('click', () => {
+      const headers = Array.from(document.querySelectorAll('#deviceTable thead th')).map(th => th.textContent.trim());
+      const rows = Array.from(document.querySelectorAll('#deviceTable tbody tr'))
+        .filter(tr => tr.style.display !== 'none')
+        .map(tr => Array.from(tr.cells).map(td => td.textContent.trim()).join('\t'));
+      const tsv = [headers.join('\t'), ...rows].join('\n');
+      navigator.clipboard.writeText(tsv).then(() => alert('Đã sao chép bảng (TSV) vào clipboard.'));
+    });
+
+    // Sao chép danh bạ hỗ trợ
+    document.getElementById('copySupport')?.addEventListener('click', () => {
+      const lines = [
+        'TN Kinh doanh: 0976423009',
+        'Hỗ trợ giao dịch: @Mpos Hcm',
+        'Hỗ trợ thiết bị: Phạm Chí Thành - 0392765918',
+        'Ngoài giờ hành chính (sau 17:30): @Nhi - MPOS || AS KEY',
+        'Khẩn cấp – Hotline KV HCM: 0938989266',
+        'Khiếu nại dịch vụ MPOS: 0903600150',
+        'Mail phí/giao dịch: hotro@mpos.vn',
+        'Mail hóa đơn: doisoat@mpos.vn'
+      ].join('\n');
+      navigator.clipboard.writeText(lines).then(() => alert('Đã sao chép đầu mối hỗ trợ vào clipboard.'));
+    });
+  </script>
+</body>
+</html>
